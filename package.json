@@ -4,8 +4,17 @@
   "description": "Determine an app's root path from anywhere inside the app",
   "main": "index.js",
   "browser": "browser-shim.js",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.js",
+      "browser": "./browser-shim.js"
+    },
+    "./index.js": "./index.js",
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "test": "nyc mocha -R spec",
+    "test": "nyc mocha -R spec && node --test test/esm.test.mjs",
     "report-coverage": "npm test && nyc report --reporter=text-lcov > coverage.lcov && codecov",
     "release": "semantic-release pre && npm publish && semantic-release post",
     "semantic-release": "semantic-release",
